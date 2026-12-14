@@ -1,0 +1,30 @@
+# Danish Maritime Authority area: the 25 port circles and Destination aliases of the v3.1 notebook.
+# A port is every H3 res-7 cell whose centre lies within radius_km of the centre (nearest centre wins where circles overlap).
+# aliases: how crews write the port in the AIS Destination field, after upper-casing and Æ/Ø/Å → AE/O/AA.
+resolution: 7
+ports:
+  - {name: Aarhus, centre: [56.150, 10.235], radius_km: 6, aliases: [AARHUS, ARHUS, DKAAR]}
+  - {name: Copenhagen, centre: [55.705, 12.605], radius_km: 8, aliases: [COPENHAGEN, KOBENHAVN, KOEBENHAVN, CPH, DKCPH]}
+  - {name: Fredericia, centre: [55.560, 9.735], radius_km: 6, aliases: [FREDERICIA, DKFRC]}
+  - {name: Esbjerg, centre: [55.465, 8.430], radius_km: 6, aliases: [ESBJERG, DKEBJ]}
+  - {name: Aalborg, centre: [57.050, 10.000], radius_km: 8, aliases: [AALBORG, ALBORG, DKAAL]}
+  - {name: Kalundborg, centre: [55.675, 11.080], radius_km: 6, aliases: [KALUNDBORG, DKKAL]}
+  - {name: Frederikshavn, centre: [57.435, 10.550], radius_km: 4, aliases: [FREDERIKSHAVN, DKFDH]}
+  - {name: Skagen, centre: [57.718, 10.595], radius_km: 3, aliases: [SKAGEN, DKSKA]}
+  - {name: Hirtshals, centre: [57.595, 9.965], radius_km: 3, aliases: [HIRTSHALS, DKHIR]}
+  - {name: Grenaa, centre: [56.410, 10.925], radius_km: 4, aliases: [GRENAA, GRENA, DKGRE]}
+  - {name: Kolding, centre: [55.495, 9.495], radius_km: 4, aliases: [KOLDING, DKKOL]}
+  - {name: Odense, centre: [55.440, 10.450], radius_km: 8, aliases: [ODENSE, LINDO, DKODE]}
+  - {name: Randers, centre: [56.470, 10.060], radius_km: 6, aliases: [RANDERS, DKRAN]}
+  - {name: Horsens, centre: [55.860, 9.870], radius_km: 4, aliases: [HORSENS, DKHOR]}
+  - {name: Vejle, centre: [55.705, 9.560], radius_km: 4, aliases: [VEJLE, DKVEJ]}
+  - {name: Aabenraa, centre: [55.040, 9.430], radius_km: 5, aliases: [AABENRAA, ABENRA, ENSTED, DKAAB]}
+  - {name: Ronne, centre: [55.100, 14.690], radius_km: 3, aliases: [RONNE, ROENNE, DKRNN]}
+  - {name: Helsingor, centre: [56.035, 12.615], radius_km: 3, aliases: [HELSINGOR, ELSINORE]}
+  - {name: Koge, centre: [55.455, 12.200], radius_km: 3, aliases: [KOGE, KOEGE, DKKOG]}
+  - {name: Nyborg, centre: [55.305, 10.810], radius_km: 3, aliases: [NYBORG]}
+  - {name: Gothenburg, centre: [57.690, 11.880], radius_km: 10, aliases: [GOTHENBURG, GOTEBORG, GOETEBORG, SEGOT]}
+  - {name: Malmo, centre: [55.620, 12.980], radius_km: 6, aliases: [MALMO, SEMMA]}
+  - {name: Helsingborg, centre: [56.040, 12.690], radius_km: 3, aliases: [HELSINGBORG, SEHEL]}
+  - {name: Kiel, centre: [54.330, 10.150], radius_km: 8, aliases: [KIEL, DEKEL]}
+  - {name: Rostock, centre: [54.150, 12.100], radius_km: 6, aliases: [ROSTOCK, DERSK]}

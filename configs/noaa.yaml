@@ -1,0 +1,49 @@
+# NOAA Marine Cadastre AIS, US coasts, January–March 2023 (the US notebooks' period).
+# No Destination / ETA in this source: every crew-ETA feature is left out, the rule falls back to distance ÷ speed.
+# January builds the anchorage zones (ports/noaa_ports.yaml learns them); arrivals are labelled from February.
+run_name: noaa
+data_dir: data
+runs_dir: runs
+duckdb_memory_gb: 8
+
+source:
+  name: noaa
+  start: "2023-01-01"
+  end: "2023-03-31"
+  url_template: https://coast.noaa.gov/htdata/CMSP/AISDataHandler/{y}/AIS_{y}_{m}_{d}.zip
+  est_file_mb: 300
+  confirm_above_gb: 5
+
+clean:
+  keep_ship_types: [70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 1004, 1016, 1024]
+  class_a_only: true
+  thin_sec: null                  # NOAA files are already about one position a minute
+  carry_forward: false            # static fields come with every row
+  drop_spikes: true
+  jump_kn: 60
+
+ports:
+  file: ports/noaa_ports.yaml
+  drop: []
+  no_cut: []
+  build_start: "2023-01-01"
+  build_end: "2023-01-31"
+
+labels:
+  start: "2023-02-01"
+  use_loiter: true                # US arrival: first wait (stop or loiter) ≥ 20 min anywhere in the port area
+  same_port_merge_h: 12
+  min_sea_h: 3
+  min_length_m: 100
+  drop_transit_stops: false       # needs Destination, which NOAA does not have
+
+features:
+  reported_eta: "off"
+  local_solar_time: true
+
+sealanes:
+  enabled: true
+  rule_distance: straight
+
+model:
+  device: auto

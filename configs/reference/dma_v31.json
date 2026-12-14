@@ -1,0 +1,150 @@
+{
+ "source": "ais_dma_residual_eta_v3_1_colab.ipynb, run dma_residual_v3_1 (DMA 2026-09-01 .. 2026-11-30, 3 rolling test periods)",
+ "summary": {
+  "band score, all moments": {
+   "rule": 16.177,
+   "residual": 6.756,
+   "direct": 6.756,
+   "mixture": 6.256,
+   "model": 6.256
+  },
+  "relative score, all moments": {
+   "rule": 1.0,
+   "residual": 0.536,
+   "direct": 0.546,
+   "mixture": 0.46,
+   "model": 0.46
+  },
+  "band score, moments with reported ETA": {
+   "reported": 10.382,
+   "model": 9.237
+  },
+  "MAE, all moments": {
+   "rule": 14.582,
+   "residual": 7.804,
+   "direct": 7.678,
+   "mixture": 7.536,
+   "model": 7.536
+  },
+  "MAE, moments with reported ETA": {
+   "reported": 5.539,
+   "model": 4.374
+  },
+  "interval": {
+   "coverage": 0.794,
+   "median width": 21.28
+  },
+  "test": {
+   "moments": 243343,
+   "arrivals": 2607
+  }
+ },
+ "median_by_band": {
+  "naive": {
+   "(0, 3]": 0.5,
+   "(3, 6]": 1.051,
+   "(6, 12]": 2.007,
+   "(12, 24]": 5.101,
+   "(24, 36]": 16.123,
+   "(36, 48]": 31.461,
+   "(48, 72]": 49.584
+  },
+  "reported": {
+   "(0, 3]": 0.8,
+   "(3, 6]": 0.952,
+   "(6, 12]": 1.135,
+   "(12, 24]": 1.652,
+   "(24, 36]": 4.215,
+   "(36, 48]": 21.32,
+   "(48, 72]": 42.602
+  },
+  "rule": {
+   "(0, 3]": 0.561,
+   "(3, 6]": 1.354,
+   "(6, 12]": 1.851,
+   "(12, 24]": 4.484,
+   "(24, 36]": 19.828,
+   "(36, 48]": 34.558,
+   "(48, 72]": 50.603
+  },
+  "residual": {
+   "(0, 3]": 0.403,
+   "(3, 6]": 0.771,
+   "(6, 12]": 1.28,
+   "(12, 24]": 2.699,
+   "(24, 36]": 7.093,
+   "(36, 48]": 13.144,
+   "(48, 72]": 21.899
+  },
+  "direct": {
+   "(0, 3]": 0.442,
+   "(3, 6]": 0.825,
+   "(6, 12]": 1.351,
+   "(12, 24]": 2.507,
+   "(24, 36]": 5.982,
+   "(36, 48]": 12.923,
+   "(48, 72]": 23.263
+  },
+  "mixture": {
+   "(0, 3]": 0.275,
+   "(3, 6]": 0.595,
+   "(6, 12]": 1.177,
+   "(12, 24]": 2.578,
+   "(24, 36]": 6.197,
+   "(36, 48]": 12.379,
+   "(48, 72]": 20.593
+  },
+  "model": {
+   "(0, 3]": 0.275,
+   "(3, 6]": 0.595,
+   "(6, 12]": 1.177,
+   "(12, 24]": 2.578,
+   "(24, 36]": 6.197,
+   "(36, 48]": 12.379,
+   "(48, 72]": 20.593
+  }
+ },
+ "periods": [
+  {
+   "period": 1,
+   "train arrivals": 2733,
+   "val arrivals": 483,
+   "test arrivals": 870,
+   "trees residual": 175,
+   "trees direct": 200,
+   "trees wait": 94,
+   "chosen": "two-scenario mixture; distance ÷ speed near port (no reported ETA): nowhere",
+   "secs": 54
+  },
+  {
+   "period": 2,
+   "train arrivals": 3479,
+   "val arrivals": 614,
+   "test arrivals": 867,
+   "trees residual": 187,
+   "trees direct": 179,
+   "trees wait": 99,
+   "chosen": "two-scenario mixture; distance ÷ speed near port (no reported ETA): nowhere",
+   "secs": 66
+  },
+  {
+   "period": 3,
+   "train arrivals": 4224,
+   "val arrivals": 746,
+   "test arrivals": 870,
+   "trees residual": 225,
+   "trees direct": 231,
+   "trees wait": 138,
+   "chosen": "two-scenario mixture; distance ÷ speed near port (no reported ETA): nowhere",
+   "secs": 71
+  }
+ ],
+ "wait_model": {
+  "moments": 243343,
+  "share with wait ahead": 0.2837,
+  "AUC": 0.9409,
+  "Brier": 0.0749,
+  "Brier of base rate": 0.2032,
+  "skill (1 − Brier ÷ base)": 0.6314
+ }
+}

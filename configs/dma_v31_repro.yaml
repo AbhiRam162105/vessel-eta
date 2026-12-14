@@ -1,0 +1,43 @@
+# Reproduction of ais_dma_residual_eta_v3_1_colab.ipynb as it ran, including its known leaks:
+# shuttle ships found from all data (test period included), arrivals entering history at the stop's start,
+# departures at last position + 30 min, transit stops kept as arrivals, no spike filter, intervals as v3.1 made them.
+# Expect the numbers in configs/reference/dma_v31.json within the tolerance stated in docs/decisions.md.
+run_name: dma_v31_repro
+data_dir: data/v31_repro          # its own pings / labels / features: it cleans differently from configs/dma.yaml
+raw_folder: data/raw/dma          # the same downloaded files
+runs_dir: runs
+duckdb_memory_gb: 8
+
+source:
+  name: dma
+  start: "2026-09-01"
+  end: "2026-11-30"
+  base_url: http://aisdata.ais.dk.s3.eu-central-1.amazonaws.com
+
+clean:
+  keep_ship_types: [70, 80]
+  thin_sec: 60
+  drop_spikes: false              # the DMA EDA ingest had no spike filter
+
+ports:
+  file: ports/dma_ports.yaml
+  drop: [Kiel]
+  no_cut: [Kiel]
+
+labels:
+  drop_transit_stops: false
+  shuttle_scope: all
+  exclude_shuttles: true
+  target: arrived
+
+features:
+  history_delay_min: 0
+  departure_event: v_end_plus_30
+
+model:
+  device: auto
+  near_gate: false
+  interval_contains_point: false
+
+evaluate:
+  reference: configs/reference/dma_v31.json

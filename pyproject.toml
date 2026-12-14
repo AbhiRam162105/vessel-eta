@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vessel-eta"
+version = "0.1.0"
+description = "Hours-to-arrival model for cargo ships and tankers, from AIS positions"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "duckdb>=1.1",
+    "h3>=4,<5",
+    "xgboost>=2.0",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "pyyaml>=6",
+    "typer>=0.12",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+vessel-eta = "vessel_eta.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vessel_eta"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

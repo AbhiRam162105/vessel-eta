@@ -1,0 +1,39 @@
+# Danish Maritime Authority data, September–November 2026: the v3.1 model with this repo's leak fixes (docs/decisions.md).
+# Every setting not listed here takes its default from src/vessel_eta/config.py (the v3.1 values).
+run_name: dma
+data_dir: data
+runs_dir: runs
+duckdb_memory_gb: 8
+
+source:
+  name: dma
+  start: "2026-09-01"
+  end: "2026-11-30"
+  base_url: http://aisdata.ais.dk.s3.eu-central-1.amazonaws.com
+  est_file_mb: 600
+  confirm_above_gb: 5
+
+clean:
+  keep_ship_types: [70, 80]       # DMA ship type "Cargo" and "Tanker"
+  thin_sec: 60
+
+ports:
+  file: ports/dma_ports.yaml
+  drop: [Kiel]                    # mostly canal lock waits
+  no_cut: [Kiel]
+
+labels:
+  drop_transit_stops: true        # stops that never reach a berth while Destination names another of our ports
+  shuttle_scope: train            # shuttle ships found from each fold's training arrivals only
+  target: arrived                 # first stop ≥ 20 min in the port; "arrived_berth" = first stop at a berth
+
+features:
+  history_delay_min: 20           # an arrival is known 20 min after its stop began
+  departure_event: leave          # a departure is known at the first position outside the port
+
+model:
+  device: auto                    # cuda when a GPU is present
+  near_gate: false
+
+evaluate:
+  reference: configs/reference/dma_v31.json

@@ -1,0 +1,43 @@
+# NOAA Marine Cadastre (US) ports: seed circles from the US pipeline (pipeline/config.py) and the "v2" edits of
+# ais_fix_labels_and_model_colab.ipynb. The circle is the berth zone; the anchorage zone is learned at `label` time
+# from where ships waited during the config's ports.build period (never from the labelled period).
+# Where circles overlap, the cell goes to the nearest centre (the Danish rule; the US pipeline let the earlier port win).
+resolution: 7
+learn_anchorage:
+  min_wait_vessels: 5     # distinct ships waiting (stopped or loitering) in a cell over the build period
+  min_wait_share: 0.5     # share of the cell's pings that are waiting
+  dilate_k: 1             # rings added around each waiting cell
+ports:
+  - {name: "Los Angeles / Long Beach", centre: [33.73, -118.23], radius_km: 18}
+  - {name: Oakland, centre: [37.80, -122.33], radius_km: 12}
+  - {name: Portland OR, centre: [45.60, -122.75], radius_km: 15}
+  - {name: Seattle, centre: [47.60, -122.36], radius_km: 10}
+  - {name: Tacoma, centre: [47.27, -122.42], radius_km: 10}
+  - {name: Houston, centre: [29.70, -95.05], radius_km: 25}
+  - {name: Freeport, centre: [28.94, -95.31], radius_km: 10}
+  - {name: Corpus Christi, centre: [27.81, -97.40], radius_km: 12}
+  - {name: "Port Arthur / Beaumont", centre: [29.90, -93.95], radius_km: 25}
+  - {name: Lake Charles, centre: [30.20, -93.25], radius_km: 12}
+  - {name: Baton Rouge, centre: [30.44, -91.20], radius_km: 15}
+  - {name: New Orleans, centre: [29.93, -90.06], radius_km: 18, search_km: 140}
+  - {name: Mobile, centre: [30.69, -88.04], radius_km: 10}
+  - {name: Miami, centre: [25.77, -80.17], radius_km: 8}
+  - {name: Port Everglades, centre: [26.09, -80.12], radius_km: 6}
+  - {name: Jacksonville, centre: [30.40, -81.55], radius_km: 12}
+  - {name: Savannah, centre: [32.08, -81.02], radius_km: 15}
+  - {name: Charleston, centre: [32.79, -79.91], radius_km: 12}
+  - {name: Norfolk, centre: [36.93, -76.33], radius_km: 15}
+  - {name: Baltimore, centre: [39.24, -76.56], radius_km: 10}
+  - {name: Philadelphia, centre: [39.90, -75.14], radius_km: 15, search_km: 130}
+  - {name: "New York / New Jersey", centre: [40.66, -74.10], radius_km: 15}
+  - {name: Boston, centre: [42.36, -71.03], radius_km: 8}
+# v2 edits, applied in this order after the anchorage zones are learned (same order as the US notebook)
+edits:
+  extend_search_km: {Houston: 100}
+  split:
+    - {name: "Galveston / Texas City", from: Houston, points: [[29.310, -94.795], [29.370, -94.890]], km: 4.0}
+  trim:
+    New Orleans: [{lat_min: 30.2, lon_min: -89.6}]      # Gulfport, MS
+  merge:
+    Lower Mississippi: [New Orleans, Baton Rouge]       # the first member's centre becomes the merged port's centre
+    Puget Sound: [Seattle, Tacoma]
