@@ -8,18 +8,32 @@ option, and the code works for two data sources: the Danish Maritime Authority (
 Cadastre (US, without it). `docs/plan.md` maps every notebook cell to a module. `docs/decisions.md` lists every choice where the
 notebooks disagreed, and the leak fixes.
 
-How it works, in short:
-* **Labels.** An arrival is the first stop of at least 20 minutes inside a port. A ship stopped outside the port is waiting, not
-  arrived. A leg starts when the ship leaves its previous port.
-* **Prediction moments.** One every 15 minutes while the ship is on its way, at most 72 h before arrival. Each moment has
-  55 inputs: position and speed, waiting and queue, the crew's ETA and destination, the ship's size and history, port traffic,
-  time of day.
-* **Rule.** A simple ETA used as the starting point: distance ÷ speed when that says under 3 h, else the crew's ETA when it is
-  valid for this port, else distance ÷ speed, else distance at 10 knots.
-* **Models (XGBoost).** A correction to the rule, a direct model, P(wait), "if it waits" and "if it doesn't" models, and their
-  mixture. Which one is used is chosen on validation data. The 80% range is calibrated on validation, per band of predicted
-  hours.
-* **Testing.** Three consecutive test periods; each is predicted by models trained only on arrivals before it.
+## How it works
+
+![Pipeline: download, ingest, label, features, train; then evaluate or predict](docs/img/pipeline.svg)
+
+**Labels.** An arrival is the first stop of at least 20 minutes inside a port. A ship stopped outside the port is waiting, not
+arrived. A leg starts when the ship leaves its previous port.
+
+![Port cells, the waiting area outside them, and the arrival stop](docs/img/port_areas.svg)
+
+**Prediction moments.** One every 15 minutes while the ship is on its way, at most 72 h before arrival. The target is the hours
+from the moment to the arrival. Each moment has 55 inputs: position and speed, waiting and queue, the crew's ETA and destination,
+the ship's size and history, port traffic, time of day. Every input uses only what was known at that moment.
+
+![Timeline of one voyage leg: window, moments, waiting and arrival](docs/img/voyage.svg)
+
+**Rule.** A simple ETA used as the starting point: distance ÷ speed when that says under 3 h, else the crew's ETA when it is
+valid for this port, else distance ÷ speed, else distance at 10 knots.
+
+**Models (XGBoost).** A correction to the rule, a direct model, P(wait), "if it waits" and "if it doesn't" models, and their
+mixture. Which one is used is chosen on validation data. The 80% range is calibrated on validation, per band of predicted hours.
+
+![Model structure: rule, residual and direct models, wait models, choice on validation, prediction with range](docs/img/model.svg)
+
+**Testing.** Three consecutive test periods. Each is predicted by models trained only on arrivals before it.
+
+![Three rolling test periods with train, validation and test arrivals](docs/img/folds.svg)
 
 ## Install
 
@@ -114,7 +128,9 @@ Data never goes into the repo: `data/` and `runs/` are in `.gitignore`.
 (`configs/reference/dma_v31.json`, 2,607 test arrivals over three periods). `configs/dma_v31_repro.yaml` should reproduce it;
 `evaluate` writes the comparison to `report/reference_comparison.csv`.
 
-Median |error| in hours by true hours to arrival (v3.1). Each row is scored on the moments where that method exists, so the
+![v3.1 median error by hours to arrival for the model, the crew ETA and the rule](docs/img/results_v31.svg)
+
+The same numbers: median |error| in hours by true hours to arrival (v3.1). Each row is scored on the moments where that method exists, so the
 crew-ETA row covers fewer moments than the others; `report/same_moments_vs_reported.csv` compares them on the same moments:
 
 | Hours to arrival | 0–3 | 3–6 | 6–12 | 12–24 | 24–36 | 36–48 | 48–72 |
